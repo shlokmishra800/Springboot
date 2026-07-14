@@ -1,0 +1,20 @@
+
+spring :
+  data :
+    mongodb :
+      uri: mongodb+srv://shlokmishra576_db_user:Harsh2308@shlokmishra.btu53jn.mongodb.net/?appName=ShlokMishra
+      database: journaldb
+      auto-index-creation: true
+
+
+server: 
+  port: 8080
+  servlet: 
+    context-path: /journal
+
+weather:
+  api:
+    key: 9563509072c3686bf8164e68c17908eb
+
+
+

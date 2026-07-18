@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo Application</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .linethrough{
+            text-decoration: line-through;
+            color: gray;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex  justify-center item-center bg-pink-200  gap-4">
+
+
+<div class="bg-pink-200">
+    <form action="/" method="post">
+        <div  class="h-100 w-100 bg-blue-100 rounded-xl border mt-10">
+    <div>
+        <h1 class="  h-60px flex   rounded-2xl mt-2 mb-20 item-center justify-center font-bold "> Todo Applicaton</h1>
+        <input class="flex flex-col mt-6 h-20 w-100" type="text" placeholder=" add text here..." name="title" required>
+    </div>
+    <div>
+        <button class="rounded-xl mt-3 active:scale95  bg-blue-400 w-100 hover:bg-gray-300 " type="submit">Add</button>
+    </div></form>
+    <div class="overflow-x-hidden overflow-y-scroll scrollbar-hide max-h-34 mt-4">
+    <th:block th:each="task : ${tasks}">
+        <div class="border-2-gray-100 rounded bg-gray-400 flex gap-2 justify-between item-end mt-2 ">
+            <span th:classappend="${task.completed} ? 'linethrough'" th:text="${task.title}">Task Title</span>
+            <div class=" gap-1" >
+                <a th:href="@{/{id}/toggle(id=${task.id})}" class="active:scale95 mt-2">toggle</a>
+                <a th:href="@{/{id}/delete(id=${task.id})}" class="active:scale-95 mt-2">delete</a>
+            </div>
+        </div>
+    </th:block>
+    </div>
+</div>
+</div>
+</body>
+</html>

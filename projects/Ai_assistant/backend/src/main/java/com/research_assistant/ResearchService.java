@@ -41,13 +41,21 @@ public class ResearchService {
                 }
         );
 
+        return callGeminiApi(geminiApiUrl, requestBody)
+                .onErrorResume(e -> {
+                    String fallbackUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent";
+                    return callGeminiApi(fallbackUrl, requestBody);
+                })
+                .onErrorResume(e -> Mono.just("Error calling Gemini API: " + e.getMessage()));
+    }
+
+    private Mono<String> callGeminiApi(String targetUrl, Map<String, Object> requestBody) {
         return webClient.post()
-                .uri(geminiApiUrl + "?key=" + geminiApiKey)
+                .uri(targetUrl + "?key=" + geminiApiKey)
                 .bodyValue(requestBody)
                 .retrieve()
                 .bodyToMono(String.class)
-                .map(this::extractTextFromResponse)
-                .onErrorResume(e -> Mono.just("Error calling Gemini API: " + e.getMessage()));
+                .map(this::extractTextFromResponse);
     }
 
     private String getFallbackSummary(ResearchRequest request) {

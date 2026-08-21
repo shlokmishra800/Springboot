@@ -1,27 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Research Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research Assistant</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h2>Research Assistant</h2>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon">✨</div>
+        <div class="brand-text">
+          <h1>AI Assistant</h1>
+          <span class="subtitle">Smart Web Research Partner</span>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge">Ready</div>
+    </header>
+
+    <!-- Operation Modes -->
+    <section class="section">
+      <label class="section-title">Select AI Action</label>
+      <div class="mode-selector">
+        <button class="mode-btn active" data-op="summarize">
+          <span class="mode-icon">📝</span> Summarize
+        </button>
+        <button class="mode-btn" data-op="analyze">
+          <span class="mode-icon">🔍</span> Insights
+        </button>
+        <button class="mode-btn" data-op="suggest">
+          <span class="mode-icon">💡</span> Topics
+        </button>
+        <button class="mode-btn" data-op="translate">
+          <span class="mode-icon">🌐</span> Translate
+        </button>
+      </div>
+    </section>
+
+    <!-- Action Button -->
+    <div class="action-bar">
+      <button id="processBtn" class="btn-primary">
+        <span class="btn-spinner hidden" id="spinner"></span>
+        <span class="btn-text" id="btnText">✨ Run AI on Screen Text</span>
+      </button>
     </div>
 
-    <div class="actions">
-      <button id="summarizeBtn">Summarize</button>
-    </div>
+    <!-- Output Section -->
+    <section class="section">
+      <div class="section-header">
+        <label class="section-title">AI Analysis Result</label>
+        <button id="copyBtn" class="btn-icon-only hidden" title="Copy to clipboard">📋</button>
+      </div>
+      <div id="results" class="results-container">
+        <div class="placeholder-state">
+          <span class="placeholder-icon">🚀</span>
+          <p>Highlight any text on the webpage OR click the button above to analyze the visible screen text.</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="notes">
-      <h3>Research notes</h3>
-      <textarea id="notes" placeholder="Take notes here"></textarea>
-      <button id="saveNotesBtn">Save Notes</button>
-    </div>
-
-    <div id="results"></div>
+    <!-- Research Notes Section -->
+    <section class="section notes-section">
+      <div class="section-header">
+        <label class="section-title">Saved Research Notes</label>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+      <textarea id="notes" placeholder="Type or paste your research notes here..."></textarea>
+      <button id="saveNotesBtn" class="btn-secondary">
+        <span>💾</span> Save Notes
+      </button>
+    </section>
   </div>
 
   <script src="sidepanel.js"></script>

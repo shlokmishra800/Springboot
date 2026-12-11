@@ -44,7 +44,7 @@ public class DataSeeder implements CommandLineRunner {
                 .build()));
 
         User demoUser = userRepository.findByEmail("demo@passmaster.in").orElseGet(() -> userRepository.save(User.builder()
-                .name("Aarav Sharma")
+                .name("Demo")
                 .email("demo@passmaster.in")
                 .passwordHash(passwordEncoder.encode("demo123"))
                 .phone("9123456789")
@@ -59,6 +59,11 @@ public class DataSeeder implements CommandLineRunner {
                 .rewardPoints(180)
                 .createdAt(LocalDateTime.now())
                 .build()));
+
+        if ("Aarav Sharma".equals(demoUser.getName())) {
+            demoUser.setName("Demo");
+            demoUser = userRepository.save(demoUser);
+        }
 
         if (couponRepository.count() == 0) {
             couponRepository.saveAll(List.of(

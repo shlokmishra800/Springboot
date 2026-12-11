@@ -1,0 +1,10 @@
+# Dependencies & Build outputs
+node_modules/
+dist/
+target/
+*.jar.original
+
+# Environment & Secrets
+.env
+.env.*
+*.log
